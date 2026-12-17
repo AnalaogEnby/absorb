@@ -41,5 +41,10 @@ jobs:
       - name: Unit tests
         run: flutter test
 
-      - name: Build for the iOS simulator
-        run: flutter build ios --simulator --debug --no-codesign
+      - name: Build for iOS without signing
+        run: |
+          flutter build ios --release --no-codesign --verbose > build-ios.log 2>&1 || {
+            grep -nE "error|Error|xcodebuild|exit code" build-ios.log | tail -80
+            exit 1
+          }
+          tail -5 build-ios.log
