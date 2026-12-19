@@ -2,7 +2,7 @@ name: Fork auto dev APK
 
 # Keeps "Absorb Dev" in step with upstream while our pull requests are open.
 #
-# Every hour it looks at the newest release or pre-release of pounat/absorb and
+# Every 6 hours it looks at the newest release or pre-release of pounat/absorb and
 # at the heads of our branches. When any of them changed since the last build,
 # it makes the branch combined/auto from the upstream release tag, merges our
 # feature branches and the fork-only update check into it, builds the dev APK
@@ -10,12 +10,12 @@ name: Fork auto dev APK
 # number it was built with and offers the new APK on launch.
 #
 # A merge conflict fails the run once and is then skipped until something
-# changes, so it doesn't fail every hour. Start a run by hand with "force" to
+# changes, so it doesn't fail every run. Start a run by hand with "force" to
 # rebuild even when nothing changed.
 
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "17 */6 * * *"
   workflow_dispatch:
     inputs:
       force:
