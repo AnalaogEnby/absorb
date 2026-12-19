@@ -1,5 +1,5 @@
 // Fork-only: update check for the "Absorb Dev" test builds of
-// AnalaogEnby/absorb. Not part of any upstream pull request.
+// AnalogEnby/absorb. Not part of any upstream pull request.
 //
 // The fork's auto-build workflow publishes each combined build as a
 // pre-release tagged `combined-N` and compiles N into the app with
@@ -21,7 +21,7 @@ import '../utils/app_platform.dart';
 
 class ForkDevUpdateCheck {
   static const int currentBuild = int.fromEnvironment('FORK_DEV_BUILD');
-  static const _repo = 'AnalaogEnby/absorb';
+  static const _repo = 'AnalogEnby/absorb';
   static const _minGap = Duration(minutes: 30);
   static final _tag = RegExp(r'^combined-(\d+)$');
 
